@@ -1,0 +1,58 @@
+<head>
+  <title>Redezeit</title>
+</head>
+
+<body>
+  <h1>Redezeit</h1>
+
+  {{> hello}}
+</body>
+
+<template name="hello">
+	<section class="two-columns-grid">
+		<div>
+              <p><button id="first" class="{{ first_classes }}">{{ first_label }} {{ first_subject }}</button></p>
+              <p>Current: {{ first_current }} seconds.</p>
+              <p>Total: {{ toTime(first) }} (hh:mm:ss)</p>
+              <p>Percent: {{ first_prc }}%</p>
+        </div>
+		<div>
+              <p><button id="second" class="{{ second_classes }}">{{ second_label }} {{ second_subject }}</button></p>
+              <p>Current: {{ second_current }} seconds.</p>
+              <p>Total: {{ toTime(second) }} (hh:mm:ss)</p>
+              <p>Percent: {{ second_prc }}%</p>
+        </div>
+	</section>
+	<section class="two-columns-grid">
+		<div>
+              <p><button id="third" class="{{ third_classes }}">{{ third_label }} {{ third_subject }}</button></p>
+              <p>Current: {{ third_current }} seconds.</p>
+              <p>Total: {{ toTime(third) }} (hh:mm:ss)</p>
+              <p>Percent: {{ third_prc }}%</p>
+        </div>
+		<div>
+        </div>
+	</section>
+
+    <p class="d-inline-flex gap-1">
+        <button class="btn btn-sm btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSettings" aria-expanded="false" aria-controls="collapseSettings">🔧 Settings</button>
+    </p>
+    <div class="collapse" id="collapseSettings">
+        <form id="settings">
+            <p>
+                <label for="first_subject" class="item">First Subject</label>
+                <input type="text" id="first_subject" value="{{ first_subject }}"/>
+            </p>
+            <p>
+                <label for="second_subject" class="item">Second Subject</label>
+                <input type="text" id="second_subject" value="{{ second_subject }}"/>
+            </p>
+            <p>
+                <label for="third_subject" class="item">Third Subject</label>
+                <input type="text" id="third_subject" value="{{ third_subject }}"/>
+            </p>
+
+            <button class="btn btn-success" id="save-settings">Save</button>
+        </form>
+    </div>
+</template>
